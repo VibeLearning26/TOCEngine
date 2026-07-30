@@ -1,0 +1,327 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "$id": "https://drawing-engine.ai/schemas/universal-visual-schema.json",
+  "title": "Universal Visual Schema (UVS)",
+  "description": "Universal intermediate representation for all visualization types",
+  "type": "object",
+  "required": ["schema_version", "type", "metadata", "elements"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Schema version for versioning"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "graph", "tree", "flowchart", "uml", "architecture",
+        "network", "data_viz", "geometric", "timeline",
+        "mindmap", "er_diagram", "state_machine", "circuit",
+        "chemical", "math"
+      ],
+      "description": "Visualization type category"
+    },
+    "subtype": {
+      "type": "string",
+      "description": "Specific subtype within category"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["title", "created_at"],
+      "properties": {
+        "title": {"type": "string", "maxLength": 200},
+        "description": {"type": "string", "maxLength": 2000},
+        "author": {"type": "string", "maxLength": 100},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "tags": {"type": "array", "items": {"type": "string"}, "maxItems": 20},
+        "layout": {
+          "type": "object",
+          "properties": {
+            "algorithm": {"type": "string"},
+            "direction": {"type": "string", "enum": ["TB", "LR", "RL", "BT", "radial"]},
+            "rankdir": {"type": "string", "enum": ["TB", "LR", "RL", "BT"]},
+            "node_spacing": {"type": "number", "minimum": 0, "default": 100},
+            "edge_spacing": {"type": "number", "minimum": 0, "default": 50},
+            "ranksep": {"type": "number", "minimum": 0, "default": 100},
+            "nodesep": {"type": "number", "minimum": 0, "default": 50}
+          }
+        },
+        "theme": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string", "enum": ["light", "dark", "monochrome", "colorful", "pastel", "corporate", "minimal"]},
+            "background": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+            "primary_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+            "secondary_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+            "accent_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+            "font_family": {"type": "string"},
+            "font_size": {"type": "number", "minimum": 8, "maximum": 72},
+            "border_radius": {"type": "number", "minimum": 0},
+            "shadow": {"type": "boolean"}
+          }
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {"type": "number", "minimum": 100, "maximum": 10000, "default": 1200},
+            "height": {"type": "number", "minimum": 100, "maximum": 10000, "default": 800},
+            "margin": {"type": "number", "minimum": 0, "default": 50},
+            "viewbox": {
+              "type": "array",
+              "items": {"type": "number"},
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      }
+    },
+    "elements": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {"$ref": "#/$defs/node"}
+        },
+        "edges": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {"$ref": "#/$defs/edge"}
+        },
+        "groups": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/group"}
+        },
+        "annotations": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/annotation"}
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "properties": {
+        "global": {"$ref": "#/$defs/style"},
+        "nodes": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/style"}
+        },
+        "edges": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/style"}
+        },
+        "groups": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/style"}
+        }
+      }
+    },
+    "interactions": {
+      "type": "object",
+      "properties": {
+        "clickable": {"type": "boolean"},
+        "hoverable": {"type": "boolean"},
+        "draggable": {"type": "boolean"},
+        "zoomable": {"type": "boolean"},
+        "selectable": {"type": "boolean"},
+        "tooltips": {"type": "boolean"},
+        "callbacks": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    },
+    "animation": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "duration": {"type": "number", "minimum": 0, "default": 500},
+        "easing": {"type": "string", "enum": ["linear", "ease", "ease-in", "ease-out", "ease-in-out", "cubic-bezier"]},
+        "stagger": {"type": "number", "minimum": 0, "default": 50},
+        "sequence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/animation_step"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$", "maxLength": 100},
+        "type": {"type": "string", "enum": [
+          "default", "start", "end", "process", "decision", "input", "output",
+          "document", "database", "subroutine", "preparation", "connector",
+          "class", "interface", "actor", "use_case", "state", "initial", "final",
+          "choice", "fork", "join", "component", "node", "artifact", "device",
+          "entity", "attribute", "relationship", "weak_entity", "associative",
+          "gateway", "event", "activity", "pool", "lane", "message", "data_store",
+          "service", "function", "process_step", "milestone", "task", "phase",
+          "topic", "subtopic", "central_idea", "branch", "leaf", "connector",
+          "gate", "wire", "component_pin", "power", "ground", "signal",
+          "atom", "bond", "molecule", "reaction", "enzyme", "pathway",
+          "point", "line", "curve", "polygon", "circle", "ellipse", "rect",
+          "path", "text", "image", "group"
+        ]},
+        "label": {"type": "string", "maxLength": 500},
+        "tooltip": {"type": "string", "maxLength": 1000},
+        "position": {
+          "type": "object",
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "z": {"type": "number", "default": 0}
+          }
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": {"type": "number", "minimum": 1, "default": 100},
+            "height": {"type": "number", "minimum": 1, "default": 60}
+          }
+        },
+        "shape": {"type": "string", "enum": [
+          "ellipse", "rectangle", "rounded_rect", "diamond", "hexagon",
+          "octagon", "triangle", "inv_triangle", "parallelogram",
+          "trapezoid", "inv_trapezoid", "house", "pentagon", "circle",
+          "double_circle", "double_octagon", "triple_octagon", "square",
+          "star", "cloud", "cylinder", "folder", "note", "component",
+          "database", "actor", "usecase", "state", "initial", "final"
+        ]},
+        "style": {"$ref": "#/$defs/style"},
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "position": {"type": "string", "enum": ["n", "s", "e", "w", "ne", "nw", "se", "sw", "center"]},
+              "type": {"type": "string", "enum": ["input", "output", "bidirectional"]}
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "z_index": {"type": "integer", "default": 0},
+        "visible": {"type": "boolean", "default": true},
+        "locked": {"type": "boolean", "default": false}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "source", "target"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$", "maxLength": 100},
+        "source": {"type": "string"},
+        "target": {"type": "string"},
+        "source_port": {"type": "string"},
+        "target_port": {"type": "string"},
+        "type": {"type": "string", "enum": [
+          "default", "directed", "undirected", "bidirectional",
+          "dashed", "dotted", "bold", "tapered",
+          "association", "aggregation", "composition",
+          "inheritance", "dependency", "realization",
+          "generalization", "containment", "message",
+          "call", "return", "async", "sync",
+          "sequence", "flow", "control", "data",
+          "wire", "bus", "signal", "power",
+          "bond", "reaction_arrow", "catalysis",
+          "curve", "bezier", "orthogonal", "straight"
+        ]},
+        "label": {"type": "string", "maxLength": 200},
+        "label_position": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.5},
+        "style": {"$ref": "#/$defs/style"},
+        "waypoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"}
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "z_index": {"type": "integer", "default": -1},
+        "visible": {"type": "boolean", "default": true}
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["id", "nodes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"},
+        "label": {"type": "string", "maxLength": 200},
+        "nodes": {"type": "array", "items": {"type": "string"}},
+        "style": {"$ref": "#/$defs/style"},
+        "collapsible": {"type": "boolean", "default": false},
+        "collapsed": {"type": "boolean", "default": false}
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "required": ["id", "type", "position"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"},
+        "type": {"type": "string", "enum": ["text", "image", "shape", "callout", "dimension"]},
+        "position": {
+          "type": "object",
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"}
+          }
+        },
+        "content": {"type": "string"},
+        "style": {"$ref": "#/$defs/style"},
+        "attached_to": {"type": "string"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "fill": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}|rgb\\(|rgba\\(|none)$"},
+        "stroke": {"type": "string", "pattern": "^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}|rgb\\(|rgba\\(|none)$"},
+        "stroke_width": {"type": "number", "minimum": 0, "default": 1},
+        "stroke_dasharray": {"type": "string", "pattern": "^(\\d+(\\.\\d+)?,?\\s*)*$"},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1, "default": 1},
+        "font_family": {"type": "string"},
+        "font_size": {"type": "number", "minimum": 6, "maximum": 200, "default": 14},
+        "font_weight": {"type": "string", "enum": ["normal", "bold", "bolder", "lighter", "100", "200", "300", "400", "500", "600", "700", "800", "900"]},
+        "font_style": {"type": "string", "enum": ["normal", "italic", "oblique"]},
+        "text_align": {"type": "string", "enum": ["left", "center", "right", "justify"]},
+        "text_anchor": {"type": "string", "enum": ["start", "middle", "end"]},
+        "cursor": {"type": "string"},
+        "filter": {"type": "string"},
+        "transform": {"type": "string"},
+        "marker_start": {"type": "string"},
+        "marker_end": {"type": "string"},
+        "marker_mid": {"type": "string"}
+      }
+    },
+    "animation_step": {
+      "type": "object",
+      "required": ["target", "property", "from", "to"],
+      "properties": {
+        "target": {"type": "string"},
+        "property": {"type": "string"},
+        "from": {"type": ["string", "number", "boolean"]},
+        "to": {"type": ["string", "number", "boolean"]},
+        "delay": {"type": "number", "minimum": 0, "default": 0},
+        "duration": {"type": "number", "minimum": 0, "default": 500},
+        "easing": {"type": "string"}
+      }
+    }
+  }
+}

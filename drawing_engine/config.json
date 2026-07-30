@@ -1,0 +1,222 @@
+{
+  "name": "universal-drawing-engine",
+  "version": "1.0.0",
+  "description": "Universal Drawing & Visualization Engine for AI Systems",
+  "mcp_server": {
+    "name": "drawing-engine",
+    "transport": "stdio",
+    "capabilities": {
+      "tools": true,
+      "resources": true,
+      "prompts": true
+    }
+  },
+  "security": {
+    "sandbox": {
+      "enabled": true,
+      "max_memory_mb": 512,
+      "max_cpu_percent": 50,
+      "max_execution_time_ms": 30000,
+      "allowed_modules": [
+        "graphviz", "networkx", "svgwrite", "cairosvg",
+        "PIL", "numpy", "json", "math", "random", "collections",
+        "itertools", "functools", "dataclasses", "typing",
+        "pathlib", "io", "base64", "hashlib", "uuid", "time"
+      ],
+      "blocked_modules": [
+        "os", "sys", "subprocess", "threading", "multiprocessing",
+        "socket", "urllib", "requests", "http", "ftplib",
+        "pickle", "marshal", "shelve", "dbm", "sqlite3"
+      ],
+      "allowed_paths": [
+        "drawing_engine/cache",
+        "drawing_engine/examples",
+        "drawing_engine/tests/output"
+      ],
+      "blocked_paths": [
+        "/etc", "/root", "/home", "C:\\Windows", "C:\\Users"
+      ]
+    },
+    "input_validation": {
+      "max_nodes": 1000,
+      "max_edges": 5000,
+      "max_schema_size_mb": 10,
+      "allowed_schema_types": [
+        "json", "dot", "mermaid", "plantuml", "manual"
+      ],
+      "allowed_export_formats": [
+        "svg", "png", "pdf", "json"
+      ]
+    }
+  },
+  "rendering": {
+    "layout_engine": {
+      "default": "force_directed",
+      "algorithms": [
+        "force_directed",
+        "hierarchical",
+        "circular",
+        "tree",
+        "radial",
+        "grid",
+        "force_atlas2",
+        "sugiyama"
+      ],
+      "default_params": {
+        "node_spacing": 100,
+        "edge_length": 150,
+        "repulsion": 10000,
+        "attraction": 0.1,
+        "iterations": 500,
+        "damping": 0.9
+      }
+    },
+    "renderers": {
+      "default": "graphviz",
+      "available": {
+        "graphviz": {
+          "engine": "dot",
+          "formats": ["svg", "png", "pdf"],
+          "attrs": {
+            "dpi": 150,
+            "fontname": "Helvetica",
+            "fontsize": 12
+          }
+        },
+        "svgwrite": {
+          "formats": ["svg"],
+          "attrs": {
+            "font_family": "system-ui",
+            "font_size": 14
+          }
+        },
+        "cairosvg": {
+          "formats": ["png", "pdf"],
+          "attrs": {
+            "dpi": 150
+          }
+        }
+      }
+    },
+    "cache": {
+      "enabled": true,
+      "backend": "disk",
+      "max_size_mb": 500,
+      "ttl_hours": 24,
+      "hash_algorithm": "xxhash64"
+    }
+  },
+  "visualization_types": {
+    "graphs": {
+      "categories": [
+        "directed", "undirected", "weighted", "bipartite",
+        "tree", "dag", "multigraph", "hypergraph"
+      ],
+      "layouts": ["force_directed", "hierarchical", "circular", "radial", "tree"],
+      "renderers": ["graphviz", "svgwrite", "networkx"]
+    },
+    "trees": {
+      "categories": [
+        "binary", "n_ary", "bst", "avl", "red_black",
+        "b_tree", "trie", "heap", "segment_tree", "fenwick"
+      ],
+      "layouts": ["tree", "radial", "reingold_tilford"],
+      "renderers": ["graphviz", "svgwrite"]
+    },
+    "flowcharts": {
+      "categories": [
+        "process", "decision", "swimlane", "workflow",
+        "bpmn", "data_flow", "system_flow"
+      ],
+      "layouts": ["hierarchical", "orthogonal"],
+      "renderers": ["graphviz", "svgwrite", "mermaid"]
+    },
+    "uml": {
+      "categories": [
+        "class", "sequence", "use_case", "state",
+        "activity", "component", "deployment", "object",
+        "communication", "timing", "interaction_overview",
+        "composite_structure", "package", "profile"
+      ],
+      "layouts": ["hierarchical", "orthogonal"],
+      "renderers": ["plantuml", "graphviz", "svgwrite"]
+    },
+    "architecture": {
+      "categories": [
+        "system_context", "container", "component",
+        "deployment", "infrastructure", "network_topology",
+        "service_mesh", "microservices", "event_driven",
+        "serverless", "kubernetes", "aws", "azure", "gcp"
+      ],
+      "layouts": ["hierarchical", "force_directed", "orthogonal"],
+      "renderers": ["graphviz", "svgwrite", "c4"]
+    },
+    "network": {
+      "categories": [
+        "topology", "protocol_stack", "routing",
+        "peer_to_peer", "client_server", "mesh",
+        "star", "ring", "bus", "tree", "hybrid"
+      ],
+      "layouts": ["force_directed", "circular", "hierarchical", "geographic"],
+      "renderers": ["graphviz", "svgwrite", "networkx"]
+    },
+    "data_visualization": {
+      "categories": [
+        "bar", "line", "area", "pie", "donut",
+        "scatter", "bubble", "heatmap", "treemap",
+        "sunburst", "sankey", "chord", "parallel_coordinates",
+        "radar", "box_plot", "violin", "histogram",
+        "density", "waterfall", "funnel", "bullet"
+      ],
+      "layouts": ["cartesian", "polar", "hierarchical"],
+      "renderers": ["svgwrite", "matplotlib", "plotly"]
+    },
+    "geometric": {
+      "categories": [
+        "shapes", "polygons", "bezier_curves", "splines",
+        "voronoi", "delaunay", "convex_hull", "tessellation",
+        "fractals", "l_systems", "turtle_graphics"
+      ],
+      "layouts": ["canvas", "coordinate"],
+      "renderers": ["svgwrite", "cairosvg", "matplotlib"]
+    },
+    "timeline": {
+      "categories": [
+        "linear", "swimlane", "gantt", "milestone",
+        "roadmap", "history", "project", "release"
+      ],
+      "layouts": ["linear", "swimlane", "radial"],
+      "renderers": ["svgwrite", "mermaid", "graphviz"]
+    },
+    "mindmap": {
+      "categories": ["radial", "tree", "organic", "fishbone"],
+      "layouts": ["radial", "force_directed", "tree"],
+      "renderers": ["svgwrite", "graphviz", "markmap"]
+    },
+    "er_diagram": {
+      "categories": ["chen", "crow_foot", "idef1x", "barker"],
+      "layouts": ["hierarchical", "orthogonal"],
+      "renderers": ["graphviz", "svgwrite", "mermaid"]
+    },
+    "state_machine": {
+      "categories": ["dfa", "nfa", "pda", "tm", "hierarchical", "concurrent"],
+      "layouts": ["hierarchical", "force_directed"],
+      "renderers": ["graphviz", "svgwrite", "plantuml"]
+    },
+    "circuit": {
+      "categories": ["logic_gate", "analog", "digital", "pcb", "schematic"],
+      "layouts": ["hierarchical", "orthogonal", "grid"],
+      "renderers": ["svgwrite", "graphviz", "circuitikz"]
+    },
+    "chemical": {
+      "categories": ["molecular", "reaction", "pathway", "protein", "dna"],
+      "layouts": ["force_directed", "hierarchical", "circular"],
+      "renderers": ["svgwrite", "rdkit", "graphviz"]
+    },
+    "math": {
+      "categories": ["function_plot", "parametric", "polar", "3d_surface", "vector_field", "complex_domain"],
+      "layouts": ["cartesian", "polar", "3d"],
+      "renderers": ["matplotlib", "plotly", "svgwrite", "manim"]
+    }
+  }
+}

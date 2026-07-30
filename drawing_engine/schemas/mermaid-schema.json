@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "$id": "https://drawing-engine.ai/schemas/mermaid-schema.json",
+  "title": "Mermaid Schema",
+  "description": "Schema for Mermaid diagram definitions",
+  "type": "object",
+  "required": ["type", "content"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "flowchart", "sequenceDiagram", "classDiagram", "stateDiagram-v2",
+        "erDiagram", "journey", "gantt", "pie", "quadrantChart",
+        "requirementDiagram", "gitgraph", "mindmap", "timeline",
+        "zenuml", "sankey", "block", "packet", "architecture"
+      ]
+    },
+    "content": {"type": "string"},
+    "config": {
+      "type": "object",
+      "properties": {
+        "theme": {"type": "string", "enum": ["default", "dark", "forest", "neutral", "base", "neutral"]},
+        "themeVariables": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        },
+        "flowchart": {
+          "type": "object",
+          "properties": {
+            "curve": {"type": "string", "enum": ["basis", "bump", "bumpX", "bumpY", "cardinal", "catmullRom", "linear", "monotoneX", "monotoneY", "natural", "step", "stepAfter", "stepBefore"]},
+            "rankdir": {"type": "string", "enum": ["TB", "TD", "BT", "RL", "LR"]},
+            "htmlLabels": {"type": "boolean"},
+            "nodeSpacing": {"type": "number"},
+            "rankSpacing": {"type": "number"}
+          }
+        },
+        "sequence": {
+          "type": "object",
+          "properties": {
+            "actorMargin": {"type": "number"},
+            "boxMargin": {"type": "number"},
+            "boxTextMargin": {"type": "number"},
+            "noteMargin": {"type": "number"},
+            "messageMargin": {"type": "number"},
+            "mirrorActors": {"type": "boolean"},
+            "bottomMarginAdj": {"type": "number"},
+            "width": {"type": "number"},
+            "height": {"type": "number"}
+          }
+        },
+        "gantt": {
+          "type": "object",
+          "properties": {
+            "titleTopMargin": {"type": "number"},
+            "barHeight": {"type": "number"},
+            "barGap": {"type": "number"},
+            "topPadding": {"type": "number"},
+            "leftPadding": {"type": "number"},
+            "gridLineStartPadding": {"type": "number"},
+            "fontSize": {"type": "number"},
+            "sectionFontSize": {"type": "number"},
+            "numberSectionStyles": {"type": "number"},
+            "axisFormat": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

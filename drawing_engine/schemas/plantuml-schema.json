@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "$id": "https://drawing-engine.ai/schemas/plantuml-schema.json",
+  "title": "PlantUML Schema",
+  "description": "Schema for PlantUML diagram definitions",
+  "type": "object",
+  "required": ["type", "content"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "class", "sequence", "usecase", "state", "activity", "component",
+        "deployment", "object", "timing", "network", "wireframe", "archimate",
+        "gantt", "mindmap", "wbs", "json", "yaml", "salt", "math", "creole"
+      ]
+    },
+    "content": {"type": "string"},
+    "config": {
+      "type": "object",
+      "properties": {
+        "skinparam": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        },
+        "scale": {"type": "number"},
+        "width": {"type": "number"},
+        "height": {"type": "number"},
+        "dpi": {"type": "number"},
+        "format": {"type": "string", "enum": ["svg", "png", "pdf", "txt", "eps"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+"""Templates module - style presets for all diagram types"""
+from drawing_engine.templates.styles import (
+    DFA_TEMPLATE, FLOWCHART_TEMPLATE, GRAPH_TEMPLATE, TREE_TEMPLATE,
+    ARCHITECTURE_TEMPLATE, ER_TEMPLATE, NETWORK_TEMPLATE, MINDMAP_TEMPLATE,
+    TIMELINE_TEMPLATE, UML_TEMPLATE, ALL_TEMPLATES, get_template, list_templates
+)
+
+__all__ = [
+    "DFA_TEMPLATE", "FLOWCHART_TEMPLATE", "GRAPH_TEMPLATE", "TREE_TEMPLATE",
+    "ARCHITECTURE_TEMPLATE", "ER_TEMPLATE", "NETWORK_TEMPLATE", "MINDMAP_TEMPLATE",
+    "TIMELINE_TEMPLATE", "UML_TEMPLATE", "ALL_TEMPLATES", "get_template", "list_templates"
+]

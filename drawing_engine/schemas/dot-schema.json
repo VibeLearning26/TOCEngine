@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "$id": "https://drawing-engine.ai/schemas/dot-schema.json",
+  "title": "Graphviz DOT Schema",
+  "description": "Schema for Graphviz DOT language input",
+  "type": "object",
+  "required": ["graph"],
+  "properties": {
+    "graph": {
+      "type": "object",
+      "required": ["type", "nodes", "edges"],
+      "properties": {
+        "type": {"type": "string", "enum": ["digraph", "graph", "strict digraph", "strict graph"]},
+        "name": {"type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$"},
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "rankdir": {"type": "string", "enum": ["TB", "LR", "RL", "BT"]},
+            "ranksep": {"type": "number"},
+            "nodesep": {"type": "number"},
+            "fontname": {"type": "string"},
+            "fontsize": {"type": "number"},
+            "bgcolor": {"type": "string"},
+            "dpi": {"type": "number"},
+            "pad": {"type": "number"},
+            "margin": {"type": "string"},
+            "ratio": {"type": "string"},
+            "size": {"type": "string"},
+            "layout": {"type": "string", "enum": ["dot", "neato", "fdp", "sfdp", "circo", "twopi", "osage", "patchwork"]},
+            "splines": {"type": "string", "enum": ["true", "false", "polyline", "ortho", "curved", "line", "spline"]},
+            "overlap": {"type": "string", "enum": ["true", "false", "scale", "prism", "voronoi", "compress"]},
+            "sep": {"type": "number"},
+            "K": {"type": "number"},
+            "maxiter": {"type": "number"},
+            "start": {"type": "string", "enum": ["regular", "self", "random"]}
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "shape": {"type": "string"},
+              "style": {"type": "string"},
+              "fillcolor": {"type": "string"},
+              "color": {"type": "string"},
+              "fontcolor": {"type": "string"},
+              "fontname": {"type": "string"},
+              "fontsize": {"type": "number"},
+              "width": {"type": "number"},
+              "height": {"type": "number"},
+              "fixedsize": {"type": "boolean"},
+              "pos": {"type": "string"},
+              "pin": {"type": "boolean"},
+              "group": {"type": "string"},
+              "rank": {"type": "string"},
+              "peripheries": {"type": "number"},
+              "URL": {"type": "string"},
+              "tooltip": {"type": "string"},
+              "target": {"type": "string"}
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "target"],
+            "properties": {
+              "source": {"type": "string"},
+              "target": {"type": "string"},
+              "label": {"type": "string"},
+              "style": {"type": "string"},
+              "color": {"type": "string"},
+              "penwidth": {"type": "number"},
+              "arrowhead": {"type": "string"},
+              "arrowtail": {"type": "string"},
+              "dir": {"type": "string", "enum": ["forward", "back", "both", "none"]},
+              "fontname": {"type": "string"},
+              "fontsize": {"type": "number"},
+              "fontcolor": {"type": "string"},
+              "labelfontname": {"type": "string"},
+              "labelfontsize": {"type": "number"},
+              "labelfontcolor": {"type": "string"},
+              "labeldistance": {"type": "number"},
+              "labelangle": {"type": "number"},
+              "minlen": {"type": "number"},
+              "weight": {"type": "number"},
+              "constraint": {"type": "boolean"},
+              "headport": {"type": "string"},
+              "tailport": {"type": "string"},
+              "URL": {"type": "string"},
+              "tooltip": {"type": "string"},
+              "target": {"type": "string"}
+            }
+          }
+        },
+        "subgraphs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "style": {"type": "string"},
+              "color": {"type": "string"},
+              "bgcolor": {"type": "string"},
+              "fontcolor": {"type": "string"},
+              "fontname": {"type": "string"},
+              "fontsize": {"type": "number"},
+              "rank": {"type": "string"},
+              "nodes": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

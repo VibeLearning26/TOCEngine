@@ -1,0 +1,49 @@
+[project]
+name = "universal-drawing-engine"
+version = "1.0.0"
+description = "Universal Drawing & Visualization Engine for AI Systems"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "graphviz>=0.20.0",
+    "networkx>=3.0",
+    "svgwrite>=1.4",
+    "cairosvg>=2.7",
+    "pillow>=9.0",
+    "numpy>=1.24",
+    "pydantic>=2.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.23",
+    "mcp>=1.0.0",
+    "jsonschema>=4.18",
+    "orjson>=3.9",
+    "xxhash>=3.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+matplotlib = ["matplotlib>=3.7"]
+plotly = ["plotly>=5.15"]
+manim = ["manim>=0.17"]
+opencv = ["opencv-python>=4.8"]
+scipy = ["scipy>=1.10"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
